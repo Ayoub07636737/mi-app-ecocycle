@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoCycle | Reciclaje Inteligente</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>EcoCycle</h1>
+        <p>Escanea, busca y separa residuos de forma consciente.</p>
+
+        <form id="searchForm" class="search" role="search">
+          <label for="searchInput" class="search__label">Buscador manual</label>
+          <div class="search__controls">
+            <input
+              id="searchInput"
+              class="search__input"
+              type="search"
+              placeholder="Ej: Leche"
+              aria-label="Buscar producto por nombre"
+            />
+            <button type="submit" class="btn">Buscar</button>
+          </div>
+        </form>
+      </header>
+
+      <section class="scanner" aria-labelledby="scanner-title">
+        <h2 id="scanner-title">Escáner de Cámara</h2>
+        <p>Activa la cámara para simular el escaneo de un código de barras.</p>
+        <button id="scanButton" class="btn btn--primary" type="button">
+          Activar cámara y escanear
+        </button>
+
+        <div id="scannerVisual" class="scanner-visual scanner-visual--hidden" aria-hidden="true">
+          <div class="scanner-visual__line"></div>
+        </div>
+
+        <p id="scanStatus" class="status" aria-live="polite"></p>
+      </section>
+
+      <section class="impact" aria-labelledby="impact-title">
+        <h2 id="impact-title">Tu Impacto</h2>
+        <p>
+          Productos Reciclados Correctamente:
+          <strong id="impactCounter">0</strong>
+        </p>
+      </section>
+
+      <section class="result" aria-labelledby="result-title">
+        <h2 id="result-title">Resultado del reciclaje</h2>
+        <article id="resultCard" class="card card--hidden" aria-live="polite">
+          <div class="card__head">
+            <h3 id="productName"></h3>
+            <span id="barcodeTag" class="badge"></span>
+          </div>
+
+          <div class="card__body">
+            <h4>Instrucciones de separación</h4>
+            <ul id="wasteParts" class="parts-list"></ul>
+          </div>
+
+          <div class="card__alt">
+            <h4>Alternativa Consciente</h4>
+            <p id="ecoAlternative"></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="geo" aria-labelledby="geo-title">
+        <h2 id="geo-title">Geolocalización</h2>
+        <button id="mapsButton" class="btn btn--map" type="button">
+          <span aria-hidden="true">🗺️</span>
+          Puntos de reciclaje cercanos
+        </button>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
