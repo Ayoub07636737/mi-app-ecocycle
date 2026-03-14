@@ -1,0 +1,240 @@
+:root {
+  --green-900: #0f5132;
+  --green-700: #1e7a54;
+  --green-500: #22a06b;
+  --green-100: #e7f7ef;
+  --white: #ffffff;
+  --text: #1f2933;
+  --shadow: 0 10px 25px rgba(30, 122, 84, 0.12);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--green-100), #f8fffa);
+}
+
+.app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.app__header,
+.scanner,
+.impact,
+.result,
+.geo {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin-top: 0;
+  color: var(--green-900);
+}
+
+h1 {
+  margin-bottom: 0.3rem;
+}
+
+p {
+  margin-top: 0.3rem;
+}
+
+.search {
+  margin-top: 0.9rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.search__label {
+  font-weight: 600;
+  color: var(--green-700);
+}
+
+.search__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.search__input {
+  flex: 1 1 230px;
+  border: 1px solid #b3dec7;
+  border-radius: 999px;
+  padding: 0.68rem 0.95rem;
+  font: inherit;
+}
+
+.search__input:focus-visible {
+  outline: 2px solid #70c99f;
+  outline-offset: 1px;
+}
+
+.btn {
+  border: 1px solid var(--green-700);
+  background-color: transparent;
+  color: var(--green-700);
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-weight: 600;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(30, 122, 84, 0.2);
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background-color: var(--green-700);
+  color: var(--white);
+}
+
+.btn--map {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.status {
+  min-height: 1.3rem;
+  color: var(--green-900);
+  font-weight: 500;
+}
+
+.scanner-visual {
+  margin-top: 0.85rem;
+  height: 160px;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.06),
+      rgba(255, 255, 255, 0.06) 10px,
+      rgba(0, 0, 0, 0.03) 10px,
+      rgba(0, 0, 0, 0.03) 20px
+    ),
+    linear-gradient(160deg, #2f3b31, #101a14);
+}
+
+.scanner-visual--hidden {
+  display: none;
+}
+
+.scanner-visual__line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ff1f1f, transparent);
+  box-shadow: 0 0 10px rgba(255, 31, 31, 0.85);
+  animation: laser-scan 1s ease-in-out infinite alternate;
+}
+
+@keyframes laser-scan {
+  from {
+    top: 16px;
+  }
+  to {
+    top: calc(100% - 16px);
+  }
+}
+
+.card {
+  margin-top: 0.75rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  padding: 1rem;
+  background:
+    linear-gradient(var(--white), var(--white)) padding-box,
+    linear-gradient(120deg, #b1ecd1, #2ab47a, #9ce6c2) border-box;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.card--hidden {
+  display: none;
+}
+
+.card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.badge {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background-color: var(--green-100);
+  color: var(--green-900);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.parts-list {
+  margin: 0;
+  padding-left: 0;
+  display: grid;
+  gap: 0.45rem;
+  list-style: none;
+}
+
+.parts-list li {
+  background-color: #f5fff9;
+  border-radius: 12px;
+  padding: 0.55rem 0.7rem;
+}
+
+.card__alt {
+  border-top: 1px dashed #b6d7b9;
+  padding-top: 0.75rem;
+}
+
+.impact strong {
+  color: var(--green-700);
+  font-size: 1.2rem;
+}
+
+@media (min-width: 760px) {
+  .app {
+    padding: 2rem;
+    gap: 1.25rem;
+  }
+
+  .app__header,
+  .scanner,
+  .impact,
+  .result,
+  .geo {
+    padding: 1.35rem;
+  }
+
+  .scanner-visual {
+    height: 190px;
+  }
+}
